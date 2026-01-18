@@ -16,7 +16,7 @@ let latestData = {
 };
 
 // Endpoint for Flutter app to send data
-app.post('/api/send', (req, res) => {
+app.post('/nodemcu/api/send', (req, res) => {
   const { message } = req.body;
   
   if (!message) {
@@ -41,7 +41,7 @@ app.post('/api/send', (req, res) => {
 });
 
 // Endpoint for NodeMCU to poll/fetch data
-app.get('/api/receive', (req, res) => {
+app.get('/nodemcu/api/receive', (req, res) => {
   res.json({
     success: true,
     data: latestData
@@ -49,7 +49,7 @@ app.get('/api/receive', (req, res) => {
 });
 
 // Health check endpoint
-app.get('/api/health', (req, res) => {
+app.get('/nodemcu/api/health', (req, res) => {
   res.json({ status: 'running', timestamp: new Date().toISOString() });
 });
 
